@@ -1,5 +1,45 @@
 import { useState } from 'react'
 
+const Person = (props) => {
+  return (
+    <p>
+      {props.name} {props.number}
+    </p>
+  )
+}
+
+const PersonForm = (props) => {
+  return(
+    <form onSubmit={props.onSubmit}>
+      <div>
+          name: <input 
+          value={props.newName}
+          onChange={props.handleNameChange}
+          />
+        </div>
+        <div>
+          number: <input
+          value={props.newNumber}
+          onChange={props.handleNumberChange}
+          />
+        </div>
+        <div>
+          <button type="submit">add</button>
+        </div>
+    </form>
+  )
+}
+
+const Persons = (props) => {
+  return (
+    <>
+    {props.persons.map(person => (
+      <Person key={person.name} name={person.name} number={person.number} />
+  ))}   
+  </>
+  )
+}
+
 const App = () => {
   const [persons, setPersons] = useState([
     { name: 'Arto Hellas' }
@@ -34,28 +74,10 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
-      <form onSubmit={addPerson}>
-        <div>
-          name: <input 
-          value={newName}
-          onChange={handleNameChange}
-          />
-        </div>
-        <div>
-          number: <input
-          value={newNumber}
-          onChange={handleNumberChange}
-          />
-        </div>
-        <div>
-          <button type="submit">add</button>
-        </div>
-      </form>
+      <PersonForm onSubmit={addPerson} newName={newName} handleNameChange={handleNameChange} newNumber={newNumber} handleNumberChange={handleNumberChange} />
       <h2>Numbers</h2>
-    {persons.map(person => 
-      <p key={person.name}>
-        {person.name} {person.number}
-      </p>)}
+      <Persons persons={persons} />
+        
     </div>
   )
 
